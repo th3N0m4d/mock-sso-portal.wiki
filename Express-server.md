@@ -1,3 +1,104 @@
+Exactly — you're spot on. Here's a clear breakdown:
+
+---
+
+## ✅ Yes — Create a `/server` Folder Inside Your Monorepo
+
+Your `mock-sso-portal` is already a well-organized monorepo-style project. You can absolutely add a `server/` folder alongside your frontend. It will have its **own** `package.json`, dependencies, and configs.
+
+### ✅ Why this works:
+
+* **Frontend and backend are logically separated** but live in the same repo (like a monolith).
+* You can deploy them together (if desired) or separately (if scaling becomes necessary later).
+* It mirrors real-world full-stack architecture and gives you **hands-on experience managing both layers**.
+
+---
+
+## 🧱 Final Structure (After Adding Server)
+
+```
+📁mock-sso-portal
+├── 📁public
+├── 📁src
+├── 📁.github
+├── 📁server          ✅ New Express backend folder
+│   ├── 📁src
+│   │   └── index.ts
+│   ├── .env
+│   ├── tsconfig.json
+│   ├── package.json
+│   └── README.md
+├── .env
+├── package.json      ❌ This one is for your frontend — no need to mix
+```
+
+---
+
+## 📦 How to Initialize the Backend
+
+1. **Create the server folder:**
+
+   ```bash
+   mkdir server && cd server
+   ```
+
+2. **Initialize the backend project:**
+
+   ```bash
+   npm init -y
+   ```
+
+3. **Install backend dependencies:**
+
+   ```bash
+   npm install express cors dotenv node-fetch
+   npm install -D typescript ts-node @types/express @types/node
+   ```
+
+4. **Create basic structure:**
+
+   ```bash
+   mkdir src
+   touch src/index.ts
+   ```
+
+5. **Add a `tsconfig.json`:**
+   You can generate one or use:
+
+   ```json
+   {
+     "compilerOptions": {
+       "target": "ES6",
+       "module": "commonjs",
+       "rootDir": "src",
+       "outDir": "dist",
+       "strict": true,
+       "esModuleInterop": true
+     }
+   }
+   ```
+
+6. **Create a `.env` in `/server`:**
+   Keep your Keycloak credentials here — it’s scoped to the backend only.
+
+---
+
+## 🚀 Run the server:
+
+```bash
+npx ts-node src/index.ts
+```
+
+Or later you can automate it with:
+
+```json
+// in server/package.json
+"scripts": {
+  "dev": "ts-node src/index.ts"
+}
+```
+
+---
 
 
 ## ✅ Step-by-Step Breakdown (with Commentary)
